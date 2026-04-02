@@ -1,0 +1,126 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{% block title %}Chiens{% endblock %}
+{% block page_title %}Nos Amis à Quatre Pattes{% endblock %}
+
+{% block content %}
+<div class="row g-6 mb-6">
+  <div class="col-12">
+    <div class="card card-lg shadow-sm border-0">
+      <div class="card-header border-bottom-0 pt-5 pb-0 px-5">
+        <div class="row align-items-center g-3">
+          <div class="col-md-4">
+            <h5 class="fw-bold mb-0">Annuaire Canin</h5>
+            <p class="text-muted text-sm mb-0">Fiches détaillées de tous vos pensionnaires.</p>
+          </div>
+          <div class="col-md-5">
+            <div class="input-group input-group-merge shadow-none border rounded-3 bg-light px-2 py-1">
+              <span class="input-group-text bg-transparent border-0 pe-2">
+                <i class="ti ti-search text-muted"></i>
+              </span>
+              <input type="text" class="form-control bg-transparent border-0 shadow-none ps-0" placeholder="Rechercher un chien ou un maître...">
+            </div>
+          </div>
+          <div class="col-md-3 text-md-end">
+            <a href="{% url 'dog_create' %}" class="btn btn-primary px-4 py-2 w-100 w-md-auto">
+              <i class="ti ti-plus me-2"></i> Nouveau Chien
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card-body p-0 mt-4">
+        <div class="table-responsive">
+          <table class="table table-hover table-centered text-nowrap mb-0">
+            <thead class="bg-light">
+              <tr>
+                <th class="border-0 ps-5 py-3">Chien</th>
+                <th class="border-0 py-3">Propriétaire</th>
+                <th class="border-0 text-center py-3">Race / Pelage</th>
+                <th class="border-0 text-center py-3">Tempérament</th>
+                <th class="border-0 text-center py-3">Santé</th>
+                <th class="border-0 text-end pe-5 py-3">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for dog in dogs %}
+              <tr class="border-bottom">
+                <td class="ps-5 py-4">
+                  <div class="d-flex align-items-center">
+                    <div class="avatar avatar-lg bg-light rounded-circle overflow-hidden d-flex align-items-center justify-content-center fw-bold text-primary border shadow-sm me-3" style="width: 52px; height: 52px;">
+                      {% if dog.photo %}
+                        <img src="{{ dog.photo.url }}" class="w-100 h-100 object-fit-cover">
+                      {% else %}
+                        <i class="ti ti-dog fs-3"></i>
+                      {% endif %}
+                    </div>
+                    <div>
+                      <h6 class="mb-0 fw-bold text-dark">{{ dog.name }}</h6>
+                      <small class="text-muted"><i class="ti ti-hash me-1"></i>{{ dog.get_coat_type_display }}</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-4">
+                  <div class="d-flex flex-column">
+                    <span class="text-sm fw-semibold text-dark">{{ dog.owner.full_name }}</span>
+                    <small class="text-xs text-muted">{{ dog.owner.phone }}</small>
+                  </div>
+                </td>
+                <td class="text-center py-4">
+                  <div class="d-flex flex-column">
+                    <span class="text-sm fw-bold text-dark">{{ dog.breed|default:"Inconnue" }}</span>
+                    <span class="text-xs text-muted">{{ dog.get_coat_type_display }}</span>
+                  </div>
+                </td>
+                <td class="text-center py-4">
+                  <span class="badge {% if dog.behavior == 'calm' %}bg-success-subtle text-success{% elif dog.behavior == 'anxious' %}bg-warning-subtle text-warning{% else %}bg-danger-subtle text-danger{% endif %} border-0 px-3 py-2 rounded-pill text-xs fw-bold text-uppercase">
+                    {{ dog.get_behavior_display }}
+                  </span>
+                </td>
+                <td class="text-center py-4">
+                  {% if dog.allergies %}
+                    <span class="badge bg-danger text-white px-3 py-2 rounded-pill shadow-sm" data-bs-toggle="tooltip" title="{{ dog.allergies }}">
+                      <i class="ti ti-alert-triangle me-1"></i> Allergie
+                    </span>
+                  {% else %}
+                    <i class="ti ti-circle-check-filled text-success fs-4 opacity-50"></i>
+                  {% endif %}
+                </td>
+                <td class="text-end pe-5 py-4">
+                  <div class="dropdown">
+                    <button class="btn btn-sm btn-white border shadow-sm rounded-circle p-2" data-bs-toggle="dropdown">
+                      <i class="ti ti-dots-vertical fs-5"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg py-2">
+                      <li><a class="dropdown-item py-2 px-4" href="#"><i class="ti ti-file-text me-2 text-primary"></i> Dossier Soins</a></li>
+                      <li><a class="dropdown-item py-2 px-4" href="{% url 'dog_update' dog.pk %}"><i class="ti ti-pencil me-2 text-info"></i> Modifier</a></li>
+                      <li><hr class="dropdown-divider mx-3"></li>
+                      <li><a class="dropdown-item py-2 px-4 text-danger" href="{% url 'dog_delete' dog.pk %}"><i class="ti ti-trash me-2"></i> Supprimer</a></li>
+                    </ul>
+                  </div>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="6" class="text-center py-10">
+                  <div class="py-5">
+                    <div class="icon-shape icon-xl bg-light rounded-circle mb-4 mx-auto">
+                      <i class="ti ti-dog fs-1 text-muted opacity-50"></i>
+                    </div>
+                    <h5 class="text-muted fw-bold">Aucun chien enregistré</h5>
+                    <p class="text-muted text-sm mb-4">Ajoutez votre premier pensionnaire pour commencer les soins.</p>
+                    <a href="{% url 'dog_create' %}" class="btn btn-primary px-5">Ajouter un Chien</a>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

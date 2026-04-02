@@ -1,0 +1,112 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{% block title %}Mon Équipe{% endblock %}
+{% block page_title %}Mon Équipe{% endblock %}
+
+{% block content %}
+<div class="row g-6 mb-6">
+  <div class="col-12">
+    <div class="card card-lg shadow-sm border-0">
+      <div class="card-header border-bottom-0 pt-5 pb-0 px-5">
+        <div class="row align-items-center g-3">
+          <div class="col-md-6">
+            <h5 class="fw-bold mb-0">Membres de l'équipe</h5>
+            <p class="text-muted text-sm mb-0">Gérez vos toiletteurs et leurs permissions.</p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <a href="{% url 'team_create' %}" class="btn btn-primary px-4 py-2 w-100 w-md-auto">
+              <i class="ti ti-user-plus me-2"></i> Nouveau Membre
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card-body p-0 mt-4">
+        <div class="table-responsive">
+          <table class="table table-hover table-centered text-nowrap mb-0">
+            <thead class="bg-light">
+              <tr>
+                <th class="border-0 ps-5 py-3">Membre</th>
+                <th class="border-0 py-3">Contact</th>
+                <th class="border-0 text-center py-3">Rôle</th>
+                <th class="border-0 text-center py-3">Performance</th>
+                <th class="border-0 text-end pe-5 py-3">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for member in members %}
+              <tr class="border-bottom">
+                <td class="ps-5 py-4">
+                  <div class="d-flex align-items-center">
+                    <div class="avatar avatar-md bg-primary Greenwich text-primary rounded-circle d-flex align-items-center justify-content-center fw-bold me-3 shadow-sm" style="width: 48px; height: 48px; font-size: 1.2rem;">
+                      {{ member.user.username|first|upper }}
+                    </div>
+                    <div>
+                      <h6 class="mb-0 fw-bold text-dark">{{ member.user.get_full_name|default:member.user.username }}</h6>
+                      <small class="text-muted"><i class="ti ti-user me-1"></i>@{{ member.user.username }}</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-4">
+                  <div class="d-flex flex-column gap-1">
+                    <span class="text-sm fw-semibold text-dark"><i class="ti ti-phone text-muted me-2"></i>{{ member.phone|default:"Non renseigné" }}</span>
+                    <span class="text-xs text-muted"><i class="ti ti-mail text-muted me-2"></i>{{ member.user.email }}</span>
+                  </div>
+                </td>
+                <td class="text-center py-4">
+                  <span class="badge {% if member.role == 'admin' %}bg-primary-subtle text-primary{% else %}bg-info-subtle text-info{% endif %} border-0 px-3 py-2 rounded-pill text-xs fw-bold text-uppercase" style="letter-spacing: 0.5px;">
+                    {{ member.get_role_display }}
+                  </span>
+                </td>
+                <td class="text-center py-4">
+                  <div class="d-flex flex-column align-items-center">
+                    <span class="fw-bold text-dark">{{ member.completed_appointments }}</span>
+                    <small class="text-muted text-xs">soins terminés</small>
+                  </div>
+                </td>
+                <td class="text-end pe-5 py-4">
+                  {% if member.user != request.user %}
+                  <div class="dropdown">
+                    <button class="btn btn-sm btn-white border shadow-sm rounded-circle p-2" data-bs-toggle="dropdown">
+                      <i class="ti ti-dots-vertical fs-5"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg py-2">
+                      <li><a class="dropdown-item py-2 px-4" href="{% url 'team_update' member.user.pk %}"><i class="ti ti-pencil me-2 text-info"></i> Modifier</a></li>
+                      <li><hr class="dropdown-divider mx-3"></li>
+                      <li><a class="dropdown-item py-2 px-4 text-danger" href="{% url 'team_delete' member.user.pk %}"><i class="ti ti-trash me-2"></i> Supprimer</a></li>
+                    </ul>
+                  </div>
+                  {% else %}
+                  <span class="text-muted text-xs italic">C'est vous</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="4" class="text-center py-10">
+                  <div class="py-5">
+                    <div class="icon-shape icon-xl bg-light rounded-circle mb-4 mx-auto">
+                      <i class="ti ti-users-group fs-1 text-muted opacity-50"></i>
+                    </div>
+                    <h5 class="text-muted fw-bold">Aucun membre trouvé</h5>
+                    <p class="text-muted text-sm mb-4">Ajoutez des toiletteurs pour collaborer au sein de votre salon.</p>
+                    <a href="{% url 'team_create' %}" class="btn btn-primary px-5">Ajouter un Membre</a>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card-footer border-0 bg-transparent px-5 py-4">
+        <div class="d-flex justify-content-between align-items-center">
+          <small class="text-muted">Affichage de <strong>{{ members.count }}</strong> membres</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

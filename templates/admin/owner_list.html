@@ -1,0 +1,123 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{% block title %}Clients{% endblock %}
+{% block page_title %}Clients{% endblock %}
+
+{% block content %}
+<div class="row g-6 mb-6">
+  <div class="col-12">
+    <div class="card card-lg shadow-sm border-0">
+      <div class="card-header border-bottom-0 pt-5 pb-0 px-5">
+        <div class="row align-items-center g-3">
+          <div class="col-md-4">
+            <h5 class="fw-bold mb-0">Base Clients</h5>
+            <p class="text-muted text-sm mb-0">Gestion centralisée de votre clientèle.</p>
+          </div>
+          <div class="col-md-5">
+            <div class="input-group input-group-merge shadow-none border rounded-3 bg-light px-2 py-1">
+              <span class="input-group-text bg-transparent border-0 pe-2">
+                <i class="ti ti-search text-muted"></i>
+              </span>
+              <input type="text" class="form-control bg-transparent border-0 shadow-none ps-0" placeholder="Rechercher un client (nom, email, tel)...">
+            </div>
+          </div>
+          <div class="col-md-3 text-md-end">
+            <a href="{% url 'owner_create' %}" class="btn btn-primary px-4 py-2 w-100 w-md-auto">
+              <i class="ti ti-plus me-2"></i> Nouveau Client
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card-body p-0 mt-4">
+        <div class="table-responsive">
+          <table class="table table-hover table-centered text-nowrap mb-0">
+            <thead class="bg-light">
+              <tr>
+                <th class="border-0 ps-5 py-3">Client</th>
+                <th class="border-0 py-3">Contact</th>
+                <th class="border-0 text-center py-3">Chiens</th>
+                <th class="border-0 text-center py-3">Statut</th>
+                <th class="border-0 text-end pe-5 py-3">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for owner in owners %}
+              <tr class="border-bottom">
+                <td class="ps-5 py-4">
+                  <div class="d-flex align-items-center">
+                    <div class="avatar avatar-md bg-primary-subtle text-primary rounded-circle d-flex align-items-center justify-content-center fw-bold me-3 shadow-sm" style="width: 48px; height: 48px; font-size: 1.2rem;">
+                      {{ owner.full_name|first|upper }}
+                    </div>
+                    <div>
+                      <h6 class="mb-0 fw-bold text-dark">{{ owner.full_name }}</h6>
+                      <small class="text-muted"><i class="ti ti-calendar-event me-1"></i>Depuis le {{ owner.created_at|date:"d/m/Y" }}</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-4">
+                  <div class="d-flex flex-column gap-1">
+                    <span class="text-sm fw-semibold text-dark"><i class="ti ti-phone text-muted me-2"></i>{{ owner.phone }}</span>
+                    <span class="text-xs text-muted"><i class="ti ti-mail text-muted me-2"></i>{{ owner.email }}</span>
+                  </div>
+                </td>
+                <td class="text-center py-4">
+                  <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-bold shadow-none">
+                    <i class="ti ti-dog me-1 text-primary"></i> {{ owner.dog_count }}
+                  </span>
+                </td>
+                <td class="text-center py-4">
+                  <span class="badge {% if owner.status == 'active' %}bg-success-subtle text-success{% elif owner.status == 'vip' %}bg-warning-subtle text-warning{% else %}bg-secondary-subtle text-secondary{% endif %} border-0 px-3 py-2 rounded-pill text-xs fw-bold text-uppercase" style="letter-spacing: 0.5px;">
+                    {{ owner.get_status_display }}
+                  </span>
+                </td>
+                <td class="text-end pe-5 py-4">
+                  <div class="dropdown">
+                    <button class="btn btn-sm btn-white border shadow-sm rounded-circle p-2" data-bs-toggle="dropdown">
+                      <i class="ti ti-dots-vertical fs-5"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg py-2">
+                      <li><a class="dropdown-item py-2 px-4" href="#"><i class="ti ti-eye me-2 text-primary"></i> Voir Détails</a></li>
+                      <li><a class="dropdown-item py-2 px-4" href="{% url 'owner_update' owner.pk %}"><i class="ti ti-pencil me-2 text-info"></i> Modifier</a></li>
+                      <li><hr class="dropdown-divider mx-3"></li>
+                      <li><a class="dropdown-item py-2 px-4 text-danger" href="{% url 'owner_delete' owner.pk %}"><i class="ti ti-trash me-2"></i> Supprimer</a></li>
+                    </ul>
+                  </div>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="5" class="text-center py-10">
+                  <div class="py-5">
+                    <div class="icon-shape icon-xl bg-light rounded-circle mb-4 mx-auto">
+                      <i class="ti ti-users fs-1 text-muted opacity-50"></i>
+                    </div>
+                    <h5 class="text-muted fw-bold">Aucun client trouvé</h5>
+                    <p class="text-muted text-sm mb-4">Commencez par ajouter votre premier client pour lancer votre activité.</p>
+                    <a href="{% url 'owner_create' %}" class="btn btn-primary px-5">Ajouter un Client</a>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card-footer border-0 bg-transparent px-5 py-4">
+        <div class="d-flex justify-content-between align-items-center">
+          <small class="text-muted">Affichage de <strong>{{ owners.count }}</strong> clients</small>
+          <nav aria-label="Page navigation">
+            <ul class="pagination pagination-sm mb-0">
+              <li class="page-item disabled"><a class="page-link" href="#"><i class="ti ti-chevron-left"></i></a></li>
+              <li class="page-item active"><a class="page-link" href="#">1</a></li>
+              <li class="page-item"><a class="page-link" href="#"><i class="ti ti-chevron-right"></i></a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

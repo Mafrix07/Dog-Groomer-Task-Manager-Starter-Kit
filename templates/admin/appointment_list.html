@@ -1,0 +1,62 @@
+{% extends 'layouts/base.html' %}
+{% block title %}Planning{% endblock %}
+{% block page_title %}Planning des Rendez-vous{% endblock %}
+
+{% block content %}
+<div class="card p-4 shadow-sm border-0">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h5 class="mb-0 fw-bold">Tous les Rendez-vous</h5>
+    <a href="{% url 'appointment_create' %}" class="btn btn-primary"><i class="ti ti-plus me-2"></i>Nouveau RDV</a>
+  </div>
+  <div class="table-responsive">
+    <table class="table align-middle table-hover">
+      <thead class="bg-light">
+        <tr>
+          <th class="ps-4 border-0 rounded-start">Date & Heure</th>
+          <th class="border-0">Chien (Client)</th>
+          <th class="border-0">Service</th>
+          <th class="border-0 text-center">Statut</th>
+          <th class="border-0 text-end pe-4 rounded-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="border-top-0">
+        {% for appt in appointments %}
+        <tr>
+          <td class="ps-4 py-3">
+            <span class="fw-bold text-dark">{{ appt.date_time|date:"d M Y" }}</span>
+            <br><small class="text-muted">{{ appt.date_time|time:"H:i" }}</small>
+          </td>
+          <td>
+            <h6 class="mb-0 fw-bold">{{ appt.dog.name }}</h6>
+            <small class="text-muted"><i class="ti ti-user me-1"></i>{{ appt.dog.owner.full_name }}</small>
+          </td>
+          <td>
+            <span class="text-sm fw-semibold text-dark">{{ appt.service.name }}</span>
+          </td>
+          <td class="text-center">
+            <span class="badge {% if appt.status == 'confirmed' %}bg-success-subtle text-success{% elif appt.status == 'pending' %}bg-warning-subtle text-warning{% elif appt.status == 'completed' %}bg-info-subtle text-info{% else %}bg-secondary-subtle text-secondary{% endif %} border-0 px-3 py-2 rounded-pill text-xs fw-bold">
+              {{ appt.get_status_display }}
+            </span>
+          </td>
+          <td class="text-end pe-4">
+            <div class="d-flex justify-content-end gap-2">
+              <a href="{% url 'appointment_update' appt.pk %}" class="btn btn-sm btn-light border shadow-sm"><i class="ti ti-pencil"></i></a>
+              <a href="{% url 'appointment_delete' appt.pk %}" class="btn btn-sm btn-white border shadow-sm text-danger"><i class="ti ti-trash"></i></a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" class="text-center py-5">
+            <i class="ti ti-calendar-off fs-1 text-muted opacity-20 mb-3 d-block"></i>
+            <h6 class="text-muted">Aucun rendez-vous trouvé.</h6>
+            <p class="text-muted text-sm">Votre planning est vide pour le moment.</p>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,63 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{% block title %}Services | Catalogue{% endblock %}
+{% block page_title %}Catalogue des Services{% endblock %}
+{% block breadcrumb %}Services{% endblock %}
+
+{% block content %}
+<div class="row g-6 mb-6">
+  <div class="col-12">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h5 class="mb-0 fw-bold">Prestations du Salon</h5>
+        <p class="text-muted text-sm">Définissez vos tarifs et la durée de vos soins.</p>
+      </div>
+      <a href="{% url 'service_create' %}" class="btn btn-primary">
+        <i class="ti ti-plus me-1"></i> Nouveau Service
+      </a>
+    </div>
+  </div>
+
+  {% for service in services %}
+  <div class="col-xl-3 col-md-6">
+    <div class="card card-lg shadow-sm border-0 h-100 overflow-hidden">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start mb-4">
+          <div class="icon-shape icon-lg bg-primary-subtle text-primary rounded-3">
+            <i class="ti ti-scissors fs-3"></i>
+          </div>
+          <div class="text-end">
+            <span class="badge bg-primary fs-5 px-3 py-2 rounded-3 shadow-sm" style="background-color: var(--gf-primary) !important;">
+              {{ service.base_price }} €
+            </span>
+          </div>
+        </div>
+        
+        <h5 class="fw-bold text-dark mb-1">{{ service.name }}</h5>
+        <p class="text-muted text-sm mb-4"><i class="ti ti-clock me-1"></i> Durée : {{ service.duration_min }} min</p>
+
+        <div class="d-flex gap-2 pt-3 border-top">
+          <a href="{% url 'service_update' service.pk %}" class="btn btn-sm btn-light w-100 fw-bold">Modifier</a>
+          <a href="{% url 'service_delete' service.pk %}" class="btn btn-sm btn-white border shadow-sm">
+            <i class="ti ti-trash text-danger"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12">
+    <div class="card card-lg shadow-sm border-0 py-10 text-center">
+      <div class="card-body">
+        <i class="ti ti-separator-horizontal fs-1 text-muted mb-3"></i>
+        <h6>Votre catalogue est vide</h6>
+        <p class="text-muted mb-4">Commencez par ajouter vos prestations pour pouvoir prendre des rendez-vous.</p>
+        <a href="{% url 'service_create' %}" class="btn btn-primary">Créer mon premier service</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
+

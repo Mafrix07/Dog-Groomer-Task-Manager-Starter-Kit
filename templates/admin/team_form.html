@@ -1,0 +1,76 @@
+{% extends 'layouts/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Membre de l'équipe | GroomFlow{% endblock %}
+{% block page_title %}{% if object %}Modifier{% else %}Ajouter{% endif %} un membre{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-10">
+    <div class="card card-lg shadow-sm border-0">
+      <div class="card-header bg-transparent border-0 pt-5 px-5">
+        <h4 class="mb-0 fw-bold">Gestion du Collaborateur</h4>
+        <p class="text-muted">Définissez les accès et les informations de contact de votre membre d'équipe.</p>
+      </div>
+      <div class="card-body px-5 pb-5">
+        <form method="post" class="needs-validation">
+          {% csrf_token %}
+          <div class="row g-4">
+            <div class="col-md-7">
+              <div class="p-4 bg-light rounded-4 h-100">
+                <h6 class="fw-bold mb-4 text-primary"><i class="ti ti-id me-2"></i>Compte & Identité</h6>
+                <div class="row g-3">
+                  {% if not object %}
+                  <div class="col-12">
+                    {{ form.username|as_crispy_field }}
+                  </div>
+                  {% endif %}
+                  <div class="col-md-6">
+                    {{ form.first_name|as_crispy_field }}
+                  </div>
+                  <div class="col-md-6">
+                    {{ form.last_name|as_crispy_field }}
+                  </div>
+                  <div class="col-12">
+                    {{ form.email|as_crispy_field }}
+                  </div>
+                  {% if not object %}
+                  <div class="col-12">
+                    {{ form.password|as_crispy_field }}
+                    <small class="text-muted">Ce mot de passe sera utilisé par l'employé pour sa première connexion.</small>
+                  </div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-5">
+              <div class="p-4 border rounded-4 h-100">
+                <h6 class="fw-bold mb-4 text-primary"><i class="ti ti-settings me-2"></i>Rôle & Contact Pro</h6>
+                <div class="mb-3">
+                  {{ form.role|as_crispy_field }}
+                </div>
+                <div class="mb-3">
+                  {{ form.phone|as_crispy_field }}
+                </div>
+                <div class="alert alert-info border-0 shadow-none text-xs">
+                  <i class="ti ti-info-circle me-1"></i> <strong>Admin</strong> : Accès total au salon (finances, équipe).<br>
+                  <strong>Employé</strong> : Accès à son propre planning uniquement.
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="d-flex justify-content-end gap-3 mt-5 pt-4 border-top">
+            <a href="{% url 'team_list' %}" class="btn btn-white border px-4">Annuler</a>
+            <button type="submit" class="btn btn-primary px-5 py-2 fw-bold">
+              <i class="ti ti-device-floppy me-2"></i>Enregistrer le Membre
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

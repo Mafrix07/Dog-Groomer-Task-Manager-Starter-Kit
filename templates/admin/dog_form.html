@@ -1,0 +1,74 @@
+{% extends 'layouts/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Nouveau Chien | DGM Pro{% endblock %}
+{% block page_title %}Ajouter un Chien{% endblock %}
+{% block breadcrumb %}Nouveau Chien{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-10">
+    <div class="card card-lg shadow-sm border-0">
+      <div class="card-header bg-transparent border-0 pt-5 px-5">
+        <h4 class="mb-0 fw-bold">Dossier de l'Animal</h4>
+        <p class="text-muted">Gérez les caractéristiques et les besoins spécifiques de votre pensionnaire.</p>
+      </div>
+      <div class="card-body px-5 pb-5">
+        <form method="post" enctype="multipart/form-data" class="needs-validation">
+          {% csrf_token %}
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="p-4 bg-light rounded-4 h-100">
+                <h6 class="fw-bold mb-4 text-primary"><i class="ti ti-dog me-2"></i>Identité Canine</h6>
+                <div class="mb-3">
+                  {{ form.owner|as_crispy_field }}
+                </div>
+                <div class="row g-3 mb-3">
+                  <div class="col-8">{{ form.name|as_crispy_field }}</div>
+                  <div class="col-4">{{ form.weight|as_crispy_field }}</div>
+                </div>
+                <div class="mb-3">
+                  {{ form.breed|as_crispy_field }}
+                </div>
+                <div class="mb-3">
+                  {{ form.birthdate|as_crispy_field }}
+                </div>
+                <div>
+                  {{ form.photo|as_crispy_field }}
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="p-4 border rounded-4 h-100 d-flex flex-column">
+                <h6 class="fw-bold mb-4 text-primary"><i class="ti ti-heart-pulse me-2"></i>Soins & Tempérament</h6>
+                <div class="mb-3">
+                  {{ form.coat_type|as_crispy_field }}
+                </div>
+                <div class="mb-3">
+                  {{ form.behavior|as_crispy_field }}
+                </div>
+                <div class="mt-2">
+                  {{ form.allergies|as_crispy_field }}
+                  <div class="alert bg-danger-subtle border-0 text-danger p-3 mt-3 rounded-3 d-flex align-items-center">
+                    <i class="ti ti-alert-triangle fs-3 me-3"></i>
+                    <span class="text-sm"><strong>Note:</strong> Les allergies sont cruciales. Elles déclenchent des alertes visuelles sur tout le tableau de bord.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="d-flex justify-content-end gap-3 mt-5 pt-4 border-top">
+            <a href="{% url 'dog_list' %}" class="btn btn-white border px-4">Annuler</a>
+            <button type="submit" class="btn btn-primary px-5 py-2 fw-bold">
+              <i class="ti ti-device-floppy me-2"></i>Enregistrer le Dossier
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

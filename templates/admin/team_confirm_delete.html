@@ -1,0 +1,26 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}Supprimer le membre | GroomFlow{% endblock %}
+{% block page_title %}Confirmation de suppression{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm border-danger">
+      <div class="card-body text-center p-5">
+        <i class="ti ti-alert-triangle text-danger" style="font-size: 4rem;"></i>
+        <h3 class="mt-4">Retirer ce membre ?</h3>
+        <p class="text-muted">Voulez-vous vraiment retirer <strong>{{ object.get_full_name|default:object.username }}</strong> de votre équipe ?<br>Ses accès au salon seront immédiatement révoqués.</p>
+        <form method="post" class="mt-4">
+          {% csrf_token %}
+          <div class="d-flex justify-content-center gap-3">
+            <a href="{% url 'team_list' %}" class="btn btn-light px-4 border">Annuler</a>
+            <button type="submit" class="btn btn-danger px-4">Oui, retirer de l'équipe</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
